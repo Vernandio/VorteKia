@@ -1,0 +1,47 @@
+use sea_orm_migration::{prelude::*, schema::*};
+
+#[derive(DeriveMigrationName)]
+pub struct Migration;
+
+#[async_trait::async_trait]
+impl MigrationTrait for Migration {
+    async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .create_table(
+                Table::create()
+                    .table(Restaurant::Table)
+                    .if_not_exists()
+                    .col(ColumnDef::new(Restaurant::Id).string().not_null().primary_key())
+                    .col(string(Restaurant::Name).not_null())
+                    .col(text(Restaurant::ImageURL).not_null())
+                    .col(time(Restaurant::OpeningTime).not_null())
+                    .col(time(Restaurant::ClosingTime).not_null())
+                    .col(string(Restaurant::CuisineType).not_null())
+                    .col(string(Restaurant::Status))
+                    .col(string(Restaurant::ChefId))
+                    .col(string(Restaurant::WaiterId))
+                    .to_owned(),
+            )
+            .await
+    }
+
+    async fn down(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .drop_table(Table::drop().table(Restaurant::Table).to_owned())
+            .await
+    }
+}
+
+#[derive(DeriveIden)]
+enum Restaurant {
+    Table,
+    Id,
+    Name,
+    ImageURL,
+    OpeningTime,
+    ClosingTime,
+    CuisineType,
+    Status,
+    ChefId,
+    WaiterId,
+}

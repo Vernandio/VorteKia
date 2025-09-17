@@ -1,0 +1,2 @@
+## How to Run
+1. npm install
